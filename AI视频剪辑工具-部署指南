@@ -1,0 +1,75 @@
+# AI视频剪辑工具 - 本地部署指南
+
+本指南将详细介绍如何在本地环境中部署和运行AI视频剪辑工具。
+
+## 🚀 1. 环境准备
+
+在开始部署之前，请确保您的系统已安装以下软件：
+
+- **Python**: 版本 3.11 或更高。
+  - 推荐使用 `pyenv` 或 `conda` 管理Python版本。
+- **FFmpeg**: 版本 4.4 或更高。
+  - **Linux**: `sudo apt update && sudo apt install -y ffmpeg`
+  - **macOS**: `brew install ffmpeg` (需要先安装Homebrew)
+  - **Windows**: 从 [FFmpeg官网](https://ffmpeg.org/download.html) 下载并配置环境变量。
+- **Node.js**: 版本 20 或更高。
+  - 推荐使用 `nvm` 管理Node.js版本。
+- **pnpm**: Node.js包管理器。
+  - `npm install -g pnpm`
+
+## 📦 2. 解压项目代码
+
+请将您下载的 `video-editor.zip` 文件解压到您选择的目录。解压后，您会得到一个名为 `video-editor` 的文件夹。
+
+```bash
+unzip video-editor.zip
+cd video-editor
+```
+
+## ⚙️ 3. 安装后端依赖
+
+进入 `video-editor` 目录，创建并激活Python虚拟环境，然后安装后端依赖。
+
+```bash
+cd video-editor
+python3.11 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+## 🌐 4. 启动后端服务
+
+在 `video-editor` 目录下，运行以下命令启动Flask后端服务。默认情况下，服务将在 `http://localhost:5001` 运行。
+
+```bash
+source venv/bin/activate
+python src/main.py
+```
+
+**注意**: 如果您希望服务在后台运行，可以使用 `nohup` 命令：
+
+```bash
+nohup python src/main.py > backend.log 2>&1 &
+```
+
+## 🖥️ 5. 启动前端应用
+
+前端应用已经构建并集成到后端服务的 `src/static` 目录中，因此您无需单独启动前端开发服务器。当后端服务启动后，前端页面即可通过浏览器访问。
+
+## 🚀 6. 访问应用
+
+在您的Web浏览器中打开以下地址：
+
+```
+http://localhost:5001
+```
+
+您将看到AI视频剪辑工具的Web界面。现在您可以上传视频、设置时间戳并进行剪辑了。
+
+## 疑难解答
+
+- **端口占用**: 如果5001端口被占用，您可以在 `src/main.py` 文件中修改 `app.run` 函数的 `port` 参数为其他可用端口。
+- **FFmpeg未找到**: 确保FFmpeg已正确安装并添加到系统环境变量中。
+- **Python依赖问题**: 确保您在激活虚拟环境后安装了所有 `requirements.txt` 中的依赖。
+- **文件上传失败**: 检查 `video-editor/uploads` 目录是否存在，以及是否有写入权限。
+
