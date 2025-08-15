@@ -12,9 +12,9 @@
 - ✅ **高性能**: 无需重新编码，剪辑速度极快
 - ✅ **安全可靠**: 完善的错误处理和文件管理
 
-## 🚀 在线体验
+## 🚀 
 
-**应用地址**: https://y0h0i3cmzy8m.manus.space
+**应用地址**: https://localhost:5001
 
 ## 📖 使用方法
 
@@ -30,25 +30,25 @@
 
 #### 1. 上传视频
 ```bash
-curl -X POST -F "video=@your_video.mp4" https://y0h0i3cmzy8m.manus.space/api/video/upload
+curl -X POST -F "video=@your_video.mp4" https://localhost:5001/api/video/upload
 ```
 
 #### 2. 剪辑视频
 ```bash
 curl -X POST -H "Content-Type: application/json" \
   -d '{"filename":"uploaded_filename.mp4","start_time":5.0,"end_time":15.0}' \
-  https://y0h0i3cmzy8m.manus.space/api/video/clip
+  https://localhost:5001/api/video/clip
 ```
 
 #### 3. 下载剪辑后的视频
 ```bash
-curl -O https://y0h0i3cmzy8m.manus.space/api/video/download/clip_filename.mp4?type=output
+curl -O https://localhost:5001/api/video/download/clip_filename.mp4?type=output
 ```
 
 ## 📋 API文档
 
 ### 基础信息
-- **基础URL**: `https://y0h0i3cmzy8m.manus.space/api/video`
+- **基础URL**: `https://localhost:5001/api/video`
 - **请求格式**: JSON
 - **响应格式**: JSON
 
@@ -240,7 +240,7 @@ clip_result = response.json()
 # 下载剪辑后的视频
 output_filename = clip_result['output_file']
 response = requests.get(
-    f'https://y0h0i3cmzy8m.manus.space/api/video/download/{output_filename}?type=output'
+    f'https://localhost:5001/api/video/download/{output_filename}?type=output'
 )
 with open('clipped_video.mp4', 'wb') as f:
     f.write(response.content)
